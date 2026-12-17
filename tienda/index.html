@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brasa Café · Tienda en línea (demostración)</title>
+<meta name="description" content="Tienda de demostración: café de especialidad mexicano, métodos de preparación y accesorios. Carrito, pedidos por WhatsApp y panel del dueño.">
+<meta name="theme-color" content="#1d1410">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1410'/%3E%3Cpath d='M32 12c10 10 10 30 0 40-10-10-10-30 0-40z' fill='%23f2b134'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tienda.css">
+<script src="../config.js"></script>
+<script src="datos.js"></script>
+</head>
+<body>
+
+<div class="demo-bar" id="demoBar">
+  <span>Tienda de demostración hecha por <a href="../" id="makerLink">Cambray Web</a></span>
+  <a href="#admin" class="demo-bar-btn">Panel del dueño</a>
+</div>
+
+<!-- ============ TIENDA (CLIENTES) ============ -->
+<div id="shop">
+  <div class="notice" id="notice">Envío gratis en pedidos desde $599</div>
+
+  <header class="hdr">
+    <div class="wrap hdr-row">
+      <a href="#" class="logo" id="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c7 7 7 19 0 26C9 22 9 10 16 3z"/><path d="M16 5c-2 7 2 15 0 22" class="seam"/></svg><span id="shopName">Brasa Café</span></a>
+      <label class="search"><span class="sr">Buscar</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Buscar café, métodos…" autocomplete="off"></label>
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b id="cartCount">0</b></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Tostado cada semana en México</p>
+        <h1>Café de origen, recién tostado y en tu puerta.</h1>
+        <p class="hero-p">Granos de pequeños productores de Chiapas, Veracruz y Oaxaca. Elige cómo lo quieres moler y te lo enviamos en 48 horas.</p>
+        <div class="hero-cta"><a class="b b-main" href="#catalogo">Comprar café</a><a class="b b-soft" href="#" data-cat-link="Métodos">Ver métodos</a></div>
+      </div>
+      <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="perks">
+    <div class="wrap perks-row">
+      <div><b>48 h</b><span>Entrega en CDMX y área metropolitana</span></div>
+      <div><b>7 días</b><span>Máximo desde el tueste hasta tu taza</span></div>
+      <div><b>100%</b><span>Café mexicano y de comercio directo</span></div>
+    </div>
+  </section>
+
+  <main id="catalogo" class="wrap catalog">
+    <div class="cat-head">
+      <h2 id="catTitle">Todo el catálogo</h2>
+      <label class="sort"><span>Ordenar</span>
+        <select id="sort"><option value="dest">Destacados</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option><option value="az">Nombre A–Z</option></select>
+      </label>
+    </div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Categorías"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <p class="none" id="none" hidden>No encontramos productos con esa búsqueda.</p>
+  </main>
+
+  <section class="story">
+    <div class="wrap story-grid">
+      <div class="story-art" aria-hidden="true">
+        <svg viewBox="0 0 400 300"><circle cx="200" cy="170" r="120" fill="#f2b134"/><path d="M110 150h170v40a85 85 0 0 1-170 0z" fill="#fff"/><path d="M280 160h18a22 22 0 0 1 0 44h-26" fill="none" stroke="#fff" stroke-width="14"/><path d="M160 120c-10-20 10-30 0-50M200 118c-10-20 10-30 0-50M240 120c-10-20 10-30 0-50" stroke="#1d1410" stroke-width="7" fill="none" stroke-linecap="round" opacity=".6"/><ellipse cx="195" cy="150" rx="85" ry="10" fill="#1d1410"/></svg>
+      </div>
+      <div>
+        <h2>Del cafetal a tu taza, sin intermediarios</h2>
+        <p>Compramos directo a familias productoras y pagamos por encima del precio de mercado. Tostamos en lotes pequeños para que cada bolsa llegue con su mejor sabor.</p>
+        <p class="small">Brasa Café es una marca ficticia creada para esta demostración.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ftr">
+    <div class="wrap ftr-row">
+      <span class="logo light"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c7 7 7 19 0 26C9 22 9 10 16 3z"/><path d="M16 5c-2 7 2 15 0 22" class="seam"/></svg><span id="footName">Brasa Café</span></span>
+      <span>Pedidos por WhatsApp · Pago contra entrega o transferencia</span>
+      <a href="#admin">Acceso del dueño</a>
+    </div>
+  </footer>
+</div>
+
+<!-- Ficha de producto -->
+<div class="modal" id="pModal" hidden role="dialog" aria-modal="true" aria-labelledby="pmName">
+  <div class="sheet product-sheet">
+    <button class="x" type="button" data-close aria-label="Cerrar">×</button>
+    <div class="pm-img" id="pmImg"></div>
+    <div class="pm-body">
+      <p class="pm-cat" id="pmCat"></p>
+      <h2 id="pmName"></h2>
+      <p class="pm-price"><span id="pmPrice"></span> <s id="pmOld"></s></p>
+      <p id="pmDesc" class="pm-desc"></p>
+      <dl class="pm-facts" id="pmFacts"></dl>
+      <div id="pmVar" class="opt"></div>
+      <div id="pmGrind" class="opt"></div>
+      <div class="pm-buy">
+        <div class="qty"><button type="button" id="pmMinus" aria-label="Menos">−</button><output id="pmQty">1</output><button type="button" id="pmPlus" aria-label="Más">+</button></div>
+        <button class="b b-main grow" type="button" id="pmAdd">Agregar al carrito</button>
+      </div>
+      <p class="pm-stock" id="pmStock"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Carrito -->
+<div class="drawer" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="drawer-panel">
+    <div class="drawer-head"><h2 id="cartTitle">Tu carrito</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+
+    <div id="stepCart" class="drawer-body">
+      <div id="cartItems"></div>
+      <div class="ship-meter" id="shipMeter"><div class="ship-bar"><i id="shipFill"></i></div><p id="shipText"></p></div>
+    </div>
+
+    <form id="stepCheckout" class="drawer-body" hidden novalidate>
+      <button type="button" class="back" id="backToCart">← Volver al carrito</button>
+      <h3>Datos de entrega</h3>
+      <label>Nombre completo<input id="cName" autocomplete="name" required></label>
+      <label>Teléfono<input id="cPhone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      <fieldset class="seg"><legend>Entrega</legend>
+        <label><input type="radio" name="entrega" value="Envío a domicilio" checked> Envío a domicilio</label>
+        <label><input type="radio" name="entrega" value="Recoger en tienda"> Recoger en tienda</label>
+      </fieldset>
+      <label id="addrWrap">Dirección<textarea id="cAddr" rows="2" autocomplete="street-address" placeholder="Calle, número, colonia, alcaldía o municipio"></textarea></label>
+      <fieldset class="seg"><legend>Pago</legend>
+        <label><input type="radio" name="pago" value="Transferencia" checked> Transferencia</label>
+        <label><input type="radio" name="pago" value="Efectivo al recibir"> Efectivo al recibir</label>
+      </fieldset>
+      <label>Notas (opcional)<input id="cNotes" placeholder="Ej.: tocar en el portón azul"></label>
+      <p class="err" id="coErr" role="alert"></p>
+    </form>
+
+    <div id="stepDone" class="drawer-body done" hidden>
+      <div class="done-ico" aria-hidden="true">✓</div>
+      <h3>¡Pedido <span id="doneNum"></span> listo!</h3>
+      <p>Se abrió WhatsApp con tu pedido. Envía el mensaje para confirmarlo y te responderemos con los datos de pago.</p>
+      <a class="b b-main" id="doneWa" href="#" target="_blank" rel="noopener">Abrir WhatsApp de nuevo</a>
+      <button class="b b-soft" type="button" id="doneClose">Seguir comprando</button>
+    </div>
+
+    <div class="drawer-foot" id="cartFoot">
+      <div class="sum"><span>Subtotal</span><span id="sSub">$0</span></div>
+      <div class="sum"><span>Envío</span><span id="sShip">$0</span></div>
+      <div class="sum total"><span>Total</span><span id="sTotal">$0</span></div>
+      <button class="b b-main full" type="button" id="toCheckout">Continuar con el pedido</button>
+      <button class="b b-wa full" type="button" id="sendOrder" hidden>Enviar pedido por WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PANEL DEL DUEÑO ============ -->
+<div id="admin" hidden>
+  <div class="login" id="login">
+    <form class="login-card" id="loginForm" novalidate>
+      <a href="#" class="logo dark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c7 7 7 19 0 26C9 22 9 10 16 3z"/><path d="M16 5c-2 7 2 15 0 22" class="seam"/></svg><span>Brasa Café</span></a>
+      <h1>Panel del dueño</h1>
+      <p class="muted">Administra productos, precios y pedidos.</p>
+      <label>Correo<input id="lEmail" type="email" autocomplete="username" value="demo@brasa.cafe"></label>
+      <label>Contraseña<input id="lPass" type="password" autocomplete="current-password" value="demo1234"></label>
+      <p class="err" id="lErr" role="alert"></p>
+      <button class="b b-main full" type="submit">Entrar</button>
+      <p class="hint">Demostración: <b>demo@brasa.cafe</b> / <b>demo1234</b></p>
+      <a class="muted small" href="#">← Volver a la tienda</a>
+    </form>
+  </div>
+
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <a href="#" class="logo light"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c7 7 7 19 0 26C9 22 9 10 16 3z"/><path d="M16 5c-2 7 2 15 0 22" class="seam"/></svg><span>Brasa</span></a>
+      <nav class="side-nav" id="sideNav">
+        <button type="button" data-tab="inicio" aria-current="page">Inicio</button>
+        <button type="button" data-tab="productos">Productos</button>
+        <button type="button" data-tab="pedidos">Pedidos <b id="newOrders"></b></button>
+        <button type="button" data-tab="ajustes">Ajustes</button>
+      </nav>
+      <div class="side-foot">
+        <a href="#" class="side-link">Ver tienda ↗</a>
+        <button type="button" id="logout" class="side-link">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <section class="main">
+      <p class="demo-note">Modo demostración: los cambios se guardan solo en este navegador. En un proyecto real se guardan en una base de datos con acceso seguro.</p>
+
+      <div class="tab" id="t-inicio">
+        <h1>Hola de nuevo 👋</h1>
+        <div class="kpi-row" id="kpis"></div>
+        <div class="two-col">
+          <div class="card"><h3>Ventas de los últimos 7 días</h3><div class="chart" id="chart"></div></div>
+          <div class="card"><h3>Avisos</h3><ul class="alerts" id="alerts"></ul></div>
+        </div>
+      </div>
+
+      <div class="tab" id="t-productos" hidden>
+        <div class="tab-head"><h1>Productos</h1><button class="b b-main" type="button" id="addProd">+ Nuevo producto</button></div>
+        <div class="toolbar"><input id="aq" type="search" placeholder="Buscar producto"><select id="acat"></select></div>
+        <div class="table-wrap"><table class="tbl" id="ptable"><thead><tr><th>Producto</th><th>Precio</th><th>Existencias</th><th>Visible</th><th></th></tr></thead><tbody></tbody></table></div>
+        <p class="muted small">Toca un precio o una existencia para cambiarlo al instante.</p>
+      </div>
+
+      <div class="tab" id="t-pedidos" hidden>
+        <div class="tab-head"><h1>Pedidos</h1></div>
+        <div id="orders"></div>
+      </div>
+
+      <div class="tab" id="t-ajustes" hidden>
+        <div class="tab-head"><h1>Ajustes de la tienda</h1></div>
+        <form class="card form-grid" id="setForm">
+          <label>Nombre de la tienda<input id="sName" maxlength="40"></label>
+          <label>Aviso superior<input id="sNotice" maxlength="80"></label>
+          <label>Envío gratis desde ($)<input id="sFree" type="number" min="0" step="1"></label>
+          <label>Costo de envío ($)<input id="sShipCost" type="number" min="0" step="1"></label>
+          <label class="span2">WhatsApp para pedidos (con lada)<input id="sWa" inputmode="tel" placeholder="Si lo dejas vacío se usa el del sitio"></label>
+          <div class="span2 row-gap"><button class="b b-main" type="submit">Guardar ajustes</button><span class="muted small" id="setMsg" role="status"></span></div>
+        </form>
+        <div class="card danger-zone">
+          <h3>Restablecer demostración</h3>
+          <p class="muted">Regresa productos, pedidos y ajustes a como estaban al principio.</p>
+          <button class="b b-danger" type="button" id="resetDemo">Restablecer demo</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Editor de producto -->
+<div class="modal" id="eModal" hidden role="dialog" aria-modal="true" aria-labelledby="eTitle">
+  <form class="sheet edit-sheet" id="eForm" novalidate>
+    <div class="edit-head"><h2 id="eTitle">Producto</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+    <div class="edit-body">
+      <div class="img-pick">
+        <div class="img-prev" id="ePrev"></div>
+        <div>
+          <label class="b b-soft file-b">Subir foto<input type="file" id="eFile" accept="image/*" hidden></label>
+          <button type="button" class="link" id="eNoImg">Quitar foto</button>
+          <p class="muted small">Se ajusta sola al tamaño correcto.</p>
+        </div>
+      </div>
+      <label>Nombre<input id="eName" required maxlength="60"></label>
+      <div class="g3">
+        <label>Precio ($)<input id="ePrice" type="number" min="0" step="1" required></label>
+        <label>Precio antes ($)<input id="eOld" type="number" min="0" step="1" placeholder="Opcional"></label>
+        <label>Existencias<input id="eStock" type="number" min="0" step="1"></label>
+      </div>
+      <label>Categoría<select id="eCat"></select></label>
+      <label>Descripción<textarea id="eDesc" rows="3" maxlength="300"></textarea></label>
+      <div class="g2">
+        <label>Origen<input id="eOrigin" maxlength="60"></label>
+        <label>Notas de sabor<input id="eNotes" maxlength="60"></label>
+      </div>
+      <label>Presentaciones <span class="muted small">(una por línea: nombre = precio)</span><textarea id="eVars" rows="3" placeholder="250 g = 219&#10;500 g = 399"></textarea></label>
+      <div class="g2 checks">
+        <label class="chk"><input type="checkbox" id="eVisible"> Visible en la tienda</label>
+        <label class="chk"><input type="checkbox" id="eFeat"> Destacado</label>
+        <label class="chk"><input type="checkbox" id="eGrind"> Pedir tipo de molienda</label>
+      </div>
+      <p class="err" id="eErr" role="alert"></p>
+    </div>
+    <div class="edit-foot">
+      <button type="button" class="b b-danger-line" id="eDel">Eliminar</button>
+      <button type="submit" class="b b-main">Guardar cambios</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="tienda.js"></script>
+</body>
+</html>
