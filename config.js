@@ -10,7 +10,7 @@ window.SITE = {
   eslogan: "Páginas web y tiendas en línea que venden",
 
   // WhatsApp con código de país, solo números. Ej.: México = 52 + 10 dígitos
-  whatsapp: "5210000000000",
+  whatsapp: "525618338923",
   correo: "hola@tucorreo.com",
   ciudad: "Ciudad de México",
 
