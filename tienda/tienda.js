@@ -19,7 +19,7 @@
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { toast("No hay espacio para guardar. Usa fotos más pequeñas."); return false; } };
   const safeImg = (s) => (typeof s === "string" && /^data:image\/(png|jpe?g|webp|gif);base64,[\w+/=]+$/.test(s) ? s : "");
   const isPreview = new URLSearchParams(location.search).has("preview");
-  if (isPreview) document.body.classList.add("preview");
+  if (isPreview) document.documentElement.classList.add("preview");
 
   let toastT;
   function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2400); }
@@ -95,12 +95,18 @@
     $("#heroArt").innerHTML = `<div class="disc"></div>` + pick.map((p) => `<div class="bag">${bag(p.color, p.nombre)}</div>`).join("") +
       [[8, 10, 20], [84, 6, -30], [90, 46, 15], [2, 52, 40]].map(([x, y, r]) => `<svg class="bean" viewBox="0 0 20 28" style="left:${x}%;top:${y}%;transform:rotate(${r}deg)"><ellipse cx="10" cy="14" rx="9" ry="13"/><path d="M10 2c-4 8 4 16 0 24" stroke="#f2b134" stroke-width="1.6" fill="none"/></svg>`).join("");
   }
+  function applyColor() {
+    const c = /^#[0-9a-f]{6}$/i.test(store.color || "") ? store.color : "#0f8b8d";
+    document.documentElement.style.setProperty("--teal", c);
+    document.documentElement.style.setProperty("--teal-d", c);
+  }
   function renderStoreInfo() {
+    applyColor();
     $("#shopName").textContent = store.nombre || "Brasa Café";
     $("#footName").textContent = store.nombre || "Brasa Café";
     $("#notice").textContent = store.aviso || "";
     $("#notice").hidden = !store.aviso;
-    if (SITE.marca) $("#makerLink").textContent = SITE.marca;
+    const ml = $("#makerLink"); if (ml && SITE.marca) ml.textContent = SITE.marca;
   }
 
   /* ---------- catálogo ---------- */
@@ -250,6 +256,7 @@
     $$(".modal:not([hidden]),.drawer:not([hidden])").forEach((m) => { m.hidden = true; });
     document.body.style.overflow = "";
     $("#shop").hidden = admin; $("#demoBar").hidden = admin; $("#admin").hidden = !admin;
+    applyColor();
     if (admin) { $("#login").hidden = logged(); $("#app").hidden = !logged(); if (logged()) renderAdmin(); document.title = "Panel · " + (store.nombre || "Brasa Café"); }
     else { document.title = (store.nombre || "Brasa Café") + " · Tienda en línea (demostración)"; renderStoreInfo(); renderHero(); renderChips(); renderGrid(); renderCart(); }
     if (location.hash === "" || location.hash === "#") scrollTo(0, 0);
@@ -381,10 +388,11 @@
   $("#orders").addEventListener("change", (e) => { const s = e.target.closest("[data-o]"); if (!s) return; orders[+s.dataset.o].estado = s.value; save(K.orders, orders); renderAdmin(); toast("Estado actualizado"); });
 
   /* Ajustes */
-  function renderSettings() { $("#sName").value = store.nombre || ""; $("#sNotice").value = store.aviso || ""; $("#sFree").value = store.envioGratisDesde ?? ""; $("#sShipCost").value = store.costoEnvio ?? ""; $("#sWa").value = store.whatsapp || ""; $("#setMsg").textContent = ""; }
+  function renderSettings() { $("#sName").value = store.nombre || ""; $("#sNotice").value = store.aviso || ""; $("#sFree").value = store.envioGratisDesde ?? ""; $("#sShipCost").value = store.costoEnvio ?? ""; $("#sWa").value = store.whatsapp || ""; $("#sColor").value = /^#[0-9a-f]{6}$/i.test(store.color || "") ? store.color : "#0f8b8d"; $("#setMsg").textContent = ""; }
   $("#setForm").addEventListener("submit", (e) => {
     e.preventDefault();
-    store = { nombre: $("#sName").value.trim() || "Brasa Café", aviso: $("#sNotice").value.trim(), envioGratisDesde: Math.max(0, Math.round(+$("#sFree").value) || 0), costoEnvio: Math.max(0, Math.round(+$("#sShipCost").value) || 0), whatsapp: $("#sWa").value.replace(/\D/g, "") };
+    store = { nombre: $("#sName").value.trim() || "Brasa Café", aviso: $("#sNotice").value.trim(), envioGratisDesde: Math.max(0, Math.round(+$("#sFree").value) || 0), costoEnvio: Math.max(0, Math.round(+$("#sShipCost").value) || 0), whatsapp: $("#sWa").value.replace(/\D/g, ""), color: $("#sColor").value };
+    applyColor();
     if (save(K.store, store)) { $("#setMsg").textContent = "Guardado. Ya se ve en la tienda."; toast("Ajustes guardados"); }
   });
   $("#resetDemo").onclick = function () {

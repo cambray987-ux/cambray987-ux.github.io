@@ -9,15 +9,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1410'/%3E%3Cpath d='M32 12c10 10 10 30 0 40-10-10-10-30 0-40z' fill='%23f2b134'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
 <link rel="stylesheet" href="tienda.css">
 <script src="../config.js"></script>
 <script src="datos.js"></script>
 </head>
 <body>
 
-<div class="demo-bar" id="demoBar">
-  <span>Tienda de demostración hecha por <a href="../" id="makerLink">Cambray Web</a></span>
-  <a href="#admin" class="demo-bar-btn">Panel del dueño</a>
+<div class="k-bar" id="demoBar">
+  <a href="../">← Ver los 3 ejemplos</a>
+  <span>Tienda en línea · demostración</span>
+  <a class="k-pill" href="#admin">Panel de control</a>
 </div>
 
 <!-- ============ TIENDA (CLIENTES) ============ -->
@@ -216,7 +218,8 @@
           <label>Aviso superior<input id="sNotice" maxlength="80"></label>
           <label>Envío gratis desde ($)<input id="sFree" type="number" min="0" step="1"></label>
           <label>Costo de envío ($)<input id="sShipCost" type="number" min="0" step="1"></label>
-          <label class="span2">WhatsApp para pedidos (con lada)<input id="sWa" inputmode="tel" placeholder="Si lo dejas vacío se usa el del sitio"></label>
+          <label>Color principal<input id="sColor" type="color" value="#0f8b8d" style="min-height:46px;padding:4px"></label>
+          <label>WhatsApp para pedidos (con lada)<input id="sWa" inputmode="tel" placeholder="Si lo dejas vacío se usa el del sitio"></label>
           <div class="span2 row-gap"><button class="b b-main" type="submit">Guardar ajustes</button><span class="muted small" id="setMsg" role="status"></span></div>
         </form>
         <div class="card danger-zone">

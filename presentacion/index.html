@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olivo · Estudio de yoga (demostración)</title>
+<meta name="description" content="Ejemplo de página de presentación: estudio de yoga con clases, horarios, ubicación y contacto por WhatsApp, más su panel de control.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2350613a'/%3E%3Cellipse cx='32' cy='32' rx='9' ry='17' fill='%23fff' transform='rotate(35 32 32)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
+<link rel="stylesheet" href="olivo.css">
+<script src="../config.js"></script>
+<script src="../assets/kit.js"></script>
+</head>
+<body>
+
+<div class="k-bar" id="kbar">
+  <a href="../">← Ver los 3 ejemplos</a>
+  <span>Página de presentación · demostración</span>
+  <a class="k-pill" href="#admin">Panel de control</a>
+</div>
+
+<!-- ================= PÁGINA ================= -->
+<div id="site">
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a href="#" class="marca" data-t="nombre">Olivo</a>
+      <nav class="links" aria-label="Secciones">
+        <a href="#nosotros">Nosotros</a><a href="#clases">Clases</a><a href="#horarios">Horarios</a><a href="#contacto">Contacto</a>
+      </nav>
+      <a class="cta" data-wa href="#" target="_blank" rel="noopener">Agenda tu clase</a>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="hero-img" id="heroImg" aria-hidden="true"></div>
+    <div class="hero-in wrap">
+      <p class="sobre" data-t="tipo">Estudio de yoga</p>
+      <h1 data-t="eslogan">Respira. Muévete. Vuelve a ti.</h1>
+      <p class="hero-p" data-t="intro"></p>
+      <div class="hero-b"><a class="btn" data-wa href="#" target="_blank" rel="noopener">Reserva tu primera clase</a><a class="btn btn-l" href="#clases">Ver clases</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="nosotros">
+    <div class="wrap dos">
+      <div><p class="sobre">Nosotros</p><h2 data-t="sobreTitulo">Un espacio tranquilo en medio de la ciudad</h2></div>
+      <div><p class="lead" data-t="sobre"></p>
+        <ul class="datos" id="datos"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tinte" id="clases">
+    <div class="wrap">
+      <p class="sobre centro">Clases</p>
+      <h2 class="centro">Encuentra tu práctica</h2>
+      <div class="clases" id="clasesList"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="horarios">
+    <div class="wrap dos">
+      <div><p class="sobre">Horarios</p><h2>Te esperamos</h2><p class="lead">Llega diez minutos antes de tu clase. Tenemos tapetes y cobijas para ti.</p></div>
+      <table class="horario" id="horario"><tbody></tbody></table>
+    </div>
+  </section>
+
+  <section class="sec tinte" id="contacto">
+    <div class="wrap dos">
+      <div>
+        <p class="sobre">Contacto</p><h2>Escríbenos</h2>
+        <p class="lead">Resolvemos tus dudas y te ayudamos a elegir tu primera clase.</p>
+        <ul class="contacto">
+          <li><small>Dirección</small><span data-t="direccion"></span></li>
+          <li><small>WhatsApp</small><a data-wa href="#" target="_blank" rel="noopener" id="waTxt"></a></li>
+          <li><small>Instagram</small><span data-t="instagram"></span></li>
+        </ul>
+      </div>
+      <form class="form" id="form" novalidate>
+        <label>Tu nombre<input id="fNom" autocomplete="name" required></label>
+        <label>Teléfono<input id="fTel" type="tel" inputmode="tel" autocomplete="tel"></label>
+        <label>Mensaje<textarea id="fMsg" rows="4" placeholder="Me interesa la clase de…"></textarea></label>
+        <button class="btn" type="submit">Enviar mensaje</button>
+        <p class="nota" id="fOk" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="pie"><div class="wrap pie-row"><span class="marca" data-t="nombre">Olivo</span><span data-t="direccion"></span><span>Página de ejemplo hecha por <a href="../">Dios de la Limpieza</a></span></div></footer>
+</div>
+
+<!-- ================= PANEL ================= -->
+<div id="admin" class="k-admin" hidden>
+  <div class="k-login" id="login">
+    <form class="k-card-login" id="loginForm" novalidate>
+      <span class="k-brand" data-t="nombre">Olivo</span>
+      <h1>Panel de control</h1>
+      <p class="k-mut k-sm">Edita tu página como si fuera tuya.</p>
+      <label class="k-lbl">Correo<input class="k-in" id="lEmail" type="email" autocomplete="username" value="demo@olivo.mx"></label>
+      <label class="k-lbl">Contraseña<input class="k-in" id="lPass" type="password" autocomplete="current-password" value="demo1234"></label>
+      <p class="k-err" id="lErr" role="alert"></p>
+      <button class="k-b k-full" type="submit">Entrar</button>
+      <p class="k-hint">Demostración: <b>demo@olivo.mx</b> / <b>demo1234</b></p>
+      <a class="k-mut k-sm" href="#">← Volver a la página</a>
+    </form>
+  </div>
+
+  <div class="k-app" id="app" hidden>
+    <aside class="k-side">
+      <a href="#" class="k-brand"><span data-t="nombre">Olivo</span><small>Panel de control</small></a>
+      <nav class="k-nav" id="nav">
+        <button type="button" data-tab="mensajes">Mensajes <b id="nNew"></b></button>
+        <button type="button" data-tab="contenido">Textos</button>
+        <button type="button" data-tab="clases">Clases</button>
+        <button type="button" data-tab="horario">Horarios</button>
+        <button type="button" data-tab="diseno">Diseño</button>
+      </nav>
+      <div class="k-side-foot"><a href="#">Ver mi página ↗</a><button type="button" id="reset">Restablecer demo</button><button type="button" id="logout">Salir</button></div>
+    </aside>
+
+    <main class="k-main">
+      <p class="k-note">Modo demostración: tus cambios se guardan solo en este navegador. En tu página real se guardan en línea con acceso seguro.</p>
+
+      <section data-pane="mensajes">
+        <div class="k-head"><h1>Mensajes</h1></div>
+        <div class="k-list" id="msgs" style="margin-top:16px"></div>
+      </section>
+
+      <form data-pane="contenido" id="pContenido" novalidate>
+        <div class="k-head"><h1>Textos de tu página</h1></div>
+        <div class="k-card k-grid2" style="margin-top:16px">
+          <label class="k-lbl">Nombre del negocio<input class="k-in" name="nombre" maxlength="40"></label>
+          <label class="k-lbl">Giro (texto pequeño)<input class="k-in" name="tipo" maxlength="40"></label>
+          <label class="k-lbl k-span">Frase principal<input class="k-in" name="eslogan" maxlength="70"></label>
+          <label class="k-lbl k-span">Texto de bienvenida<textarea class="k-in" name="intro" maxlength="260"></textarea></label>
+          <label class="k-lbl k-span">Título de “Nosotros”<input class="k-in" name="sobreTitulo" maxlength="80"></label>
+          <label class="k-lbl k-span">Sobre nosotros<textarea class="k-in" name="sobre" maxlength="600"></textarea></label>
+          <label class="k-lbl k-span">Dirección<input class="k-in" name="direccion" maxlength="120"></label>
+          <label class="k-lbl">WhatsApp (con lada)<input class="k-in" name="whatsapp" inputmode="tel" placeholder="Vacío = el del sitio"></label>
+          <label class="k-lbl">Instagram<input class="k-in" name="instagram" maxlength="40"></label>
+        </div>
+        <div class="k-save"><span class="k-saved" data-saved></span><button class="k-b" type="submit">Guardar cambios</button></div>
+      </form>
+
+      <form data-pane="clases" id="pClases" novalidate>
+        <div class="k-head"><h1>Clases y precios</h1><button class="k-b k-b2" type="button" id="addClase">+ Agregar clase</button></div>
+        <div class="k-card" id="clasesEd" style="margin-top:16px"></div>
+        <div class="k-save"><span class="k-saved" data-saved></span><button class="k-b" type="submit">Guardar cambios</button></div>
+      </form>
+
+      <form data-pane="horario" id="pHorario" novalidate>
+        <div class="k-head"><h1>Horarios</h1></div>
+        <div class="k-card" id="horarioEd" style="margin-top:16px"></div>
+        <div class="k-save"><span class="k-saved" data-saved></span><button class="k-b" type="submit">Guardar cambios</button></div>
+      </form>
+
+      <section data-pane="diseno">
+        <div class="k-head"><h1>Diseño</h1></div>
+        <div class="k-card" style="margin-top:16px"><h3>Color principal</h3><div class="k-swatches" id="swatches"></div></div>
+        <div class="k-card"><h3>Tipografía de títulos</h3><div class="k-fonts" id="fonts"></div></div>
+        <div class="k-card"><h3>Foto de portada</h3>
+          <div class="k-imgpick"><div class="k-imgprev" id="coverPrev">Ilustración</div>
+            <div style="display:grid;gap:8px"><label class="k-b k-b2">Subir foto<input type="file" id="coverFile" accept="image/*" hidden></label><button class="k-b k-b2" type="button" id="coverDel">Usar ilustración</button></div>
+          </div>
+        </div>
+        <p class="k-mut k-sm">Los cambios de diseño se guardan al instante.</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="olivo.js"></script>
+</body>
+</html>

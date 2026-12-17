@@ -1,222 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cambray Web · Páginas web y tiendas en línea</title>
-<meta name="description" content="Diseño y desarrollo de páginas web y tiendas en línea para negocios en México. Rápidas, adaptadas a celular y con pedidos por WhatsApp. Mira una tienda de demostración funcionando.">
-<meta property="og:title" content="Páginas web y tiendas en línea que venden">
-<meta property="og:description" content="Diseño y desarrollo web para negocios. Mira la tienda de demostración en vivo.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0e0e12">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dios de la Limpieza · Páginas web</title>
+<meta name="description" content="Tres ejemplos de páginas web que puedes probar como si fueran tuyas: página de presentación, tienda en línea y sitio con reservas. Cada una con su panel de control.">
+<meta property="og:title" content="Dios de la Limpieza · Páginas web">
+<meta property="og:description" content="Prueba tres páginas web reales con su panel de control y elige la tuya.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("ddl-theme");
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/ddl.css">
 <script src="config.js"></script>
 </head>
 <body>
 
-<a class="skip" href="#servicios">Saltar al contenido</a>
+<button class="tema" type="button" id="tema" aria-label="Cambiar entre tema claro y oscuro">
+  <svg class="i-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <svg class="i-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+</button>
 
-<header class="top">
-  <div class="wrap">
-    <a href="#" class="brand" aria-label="Inicio"><span class="mark">C</span><span data-site="marca">Cambray Web</span></a>
-    <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#servicios">Servicios</a>
-      <a href="#demo">Demo</a>
-      <a href="#proceso">Proceso</a>
-      <a href="#precios">Precios</a>
-      <a href="#preguntas">Preguntas</a>
-    </nav>
-    <a class="btn btn-sm" href="#contacto">Cotizar</a>
-    <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span></button>
-  </div>
+<header class="portada">
+  <h1 class="logo" aria-label="Dios de la Limpieza">
+    <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <text x="500" y="95" text-anchor="middle" font-family="Cinzel, 'Times New Roman', serif" font-weight="600" font-size="90" textLength="820" lengthAdjust="spacing" class="t-1">Dios de la</text>
+      <text x="500" y="240" text-anchor="middle" font-family="Cinzel, 'Times New Roman', serif" font-weight="600" font-size="180" textLength="820" lengthAdjust="spacing" class="t-2">Limpieza</text>
+    </svg>
+  </h1>
+  <p class="lema">Tres páginas web reales. Entra, pruébalas y edítalas como si ya fueran tuyas.</p>
+  <span class="filete" aria-hidden="true"></span>
 </header>
 
-<main>
+<main class="ejemplos" id="ejemplos">
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="pill"><span class="dot"></span>Agenda abierta para nuevos proyectos</p>
-      <h1>Tu negocio merece una página que <span class="hl">venda sola</span>.</h1>
-      <p class="lead">Diseño y programo páginas web y tiendas en línea rápidas, bonitas y fáciles de administrar. Tus clientes compran desde el celular y tú recibes el pedido por WhatsApp.</p>
-      <div class="cta">
-        <a class="btn" href="tienda/">Ver tienda de demostración</a>
-        <a class="btn btn-line" href="#precios">Ver precios</a>
+  <article class="ej" data-i="0">
+    <a class="vista" href="presentacion/" aria-label="Abrir la página de presentación">
+      <iframe src="presentacion/?preview=1" title="Vista previa: página de presentación" loading="lazy" tabindex="-1"></iframe>
+    </a>
+    <div class="info">
+      <p class="num">I</p>
+      <h2 data-k="nombre">Página de presentación</h2>
+      <p class="ejemplo" data-k="ejemplo">Olivo · estudio de yoga</p>
+      <p class="resumen" data-k="resumen">Una página elegante para que te encuentren, conozcan tus servicios y te escriban.</p>
+      <p class="precio"><small>desde</small> <span data-k="precio">$3,500</span></p>
+      <p class="entrega">Entrega en <span data-k="entrega">5 a 7 días</span></p>
+      <div class="acciones">
+        <a class="btn" href="presentacion/">Ver la página</a>
+        <a class="btn btn-linea" href="presentacion/#admin">Panel de control</a>
       </div>
-      <ul class="facts">
-        <li><b>100%</b> adaptada a celular</li>
-        <li><b>Dominio</b> gratis incluido</li>
-        <li><b>Tú</b> editas productos y precios</li>
-      </ul>
+      <details class="incluye"><summary>Qué incluye</summary><ul data-k="incluye"></ul></details>
     </div>
+  </article>
 
-    <div class="stage" aria-label="Vista previa de la tienda de demostración">
-      <div class="laptop">
-        <div class="bar"><i></i><i></i><i></i><span>brasa-cafe · tienda en línea</span></div>
-        <div class="screen"><iframe src="tienda/?preview=1" title="Vista previa de la tienda de demostración" loading="lazy" tabindex="-1"></iframe></div>
+  <article class="ej" data-i="1">
+    <a class="vista" href="tienda/" aria-label="Abrir la tienda en línea">
+      <iframe src="tienda/?preview=1" title="Vista previa: tienda en línea" loading="lazy" tabindex="-1"></iframe>
+    </a>
+    <div class="info">
+      <p class="num">II</p>
+      <h2 data-k="nombre">Tienda en línea</h2>
+      <p class="ejemplo" data-k="ejemplo">Brasa Café · café de especialidad</p>
+      <p class="resumen" data-k="resumen">Catálogo, carrito y pedidos por WhatsApp. Tú cambias productos y precios.</p>
+      <p class="precio"><small>desde</small> <span data-k="precio">$8,900</span></p>
+      <p class="entrega">Entrega en <span data-k="entrega">2 a 3 semanas</span></p>
+      <div class="acciones">
+        <a class="btn" href="tienda/">Ver la página</a>
+        <a class="btn btn-linea" href="tienda/#admin">Panel de control</a>
       </div>
-      <div class="phone">
-        <div class="notch"></div>
-        <div class="screen"><iframe src="tienda/?preview=1" title="Vista previa en celular" loading="lazy" tabindex="-1"></iframe></div>
+      <details class="incluye"><summary>Qué incluye</summary><ul data-k="incluye"></ul></details>
+    </div>
+  </article>
+
+  <article class="ej" data-i="2">
+    <a class="vista" href="reservas/" aria-label="Abrir el sitio con reservas">
+      <iframe src="reservas/?preview=1" title="Vista previa: sitio con reservas" loading="lazy" tabindex="-1"></iframe>
+    </a>
+    <div class="info">
+      <p class="num">III</p>
+      <h2 data-k="nombre">Sitio a la medida</h2>
+      <p class="ejemplo" data-k="ejemplo">Bruma · spa con reservas en línea</p>
+      <p class="resumen" data-k="resumen">Funciones especiales, como reservas con agenda, horarios y avisos automáticos.</p>
+      <p class="precio"><small>desde</small> <span data-k="precio">$14,900</span></p>
+      <p class="entrega">Entrega en <span data-k="entrega">4 a 6 semanas</span></p>
+      <div class="acciones">
+        <a class="btn" href="reservas/">Ver la página</a>
+        <a class="btn btn-linea" href="reservas/#admin">Panel de control</a>
       </div>
-      <a class="stage-link" href="tienda/">Abrir la demo en vivo →</a>
+      <details class="incluye"><summary>Qué incluye</summary><ul data-k="incluye"></ul></details>
     </div>
-  </div>
-</section>
-
-<section class="strip" aria-label="Lo que incluye">
-  <div class="wrap strip-row">
-    <span>Diseño a la medida</span><span>Carga rápida</span><span>Pedidos por WhatsApp</span><span>Panel de administración</span><span>Listo para Google</span><span>Pagos en línea</span>
-  </div>
-</section>
-
-<section id="servicios" class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Lo que puedo construir para ti</h2>
-      <p>Cada proyecto se diseña desde cero para tu marca. Nada de plantillas genéricas que se ven igual que la competencia.</p>
-    </div>
-    <div class="services">
-      <article class="svc">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="28" rx="4"/><path d="M6 16h36M14 24h12M14 30h20"/></svg>
-        <h3>Página de presentación</h3>
-        <p>Una página clara que explica qué haces, muestra tu trabajo y convierte visitas en mensajes de WhatsApp.</p>
-      </article>
-      <article class="svc">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h5l5 20h20l4-14H16"/><circle cx="20" cy="38" r="3"/><circle cx="36" cy="38" r="3"/></svg>
-        <h3>Tienda en línea</h3>
-        <p>Catálogo, carrito y pedidos. Tú cambias precios, fotos y existencias desde un panel, sin tocar código.</p>
-      </article>
-      <article class="svc">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="3"/><rect x="26" y="8" width="14" height="14" rx="3"/><rect x="8" y="26" width="14" height="14" rx="3"/><path d="M33 27v12M27 33h12"/></svg>
-        <h3>Sitios a la medida</h3>
-        <p>Reservas, cotizadores, áreas de clientes, pagos con tarjeta u OXXO. Si tu negocio lo necesita, se puede programar.</p>
-      </article>
-      <article class="svc">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l14 6v10c0 9-6 16-14 20-8-4-14-11-14-20V12z"/><path d="M17 24l5 5 9-10"/></svg>
-        <h3>Mantenimiento</h3>
-        <p>Actualizo tu contenido, cuido que todo funcione y te ayudo a crecer tu página mes con mes.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="demo" class="sec demo">
-  <div class="wrap demo-grid">
-    <div>
-      <p class="kicker">Demostración en vivo</p>
-      <h2>Brasa Café: una tienda real, lista para probar</h2>
-      <p class="lead-sm">Construí esta tienda de ejemplo para que veas exactamente lo que recibirías. Agrega productos al carrito, termina un pedido y entra al panel del dueño para cambiar precios.</p>
-      <ul class="checks">
-        <li>Catálogo con categorías, buscador y ordenar por precio</li>
-        <li>Ficha de cada producto con variantes y existencias</li>
-        <li>Carrito que se guarda aunque cierres la página</li>
-        <li>Pedido que llega armado a WhatsApp</li>
-        <li>Panel del dueño: productos, precios, fotos, pedidos y ventas</li>
-      </ul>
-      <div class="cta">
-        <a class="btn btn-light" href="tienda/">Entrar como cliente</a>
-        <a class="btn btn-ghost" href="tienda/#admin">Entrar al panel del dueño</a>
-      </div>
-      <p class="tiny">Acceso al panel de demostración: <b>demo@brasa.cafe</b> · contraseña <b>demo1234</b></p>
-    </div>
-    <div class="demo-shots">
-      <div class="shot">
-        <div class="shot-head"><b>Panel del dueño</b><span>Hoy</span></div>
-        <div class="kpis"><div><small>Ventas</small><b>$4,860</b></div><div><small>Pedidos</small><b>12</b></div><div><small>Productos</small><b>14</b></div></div>
-        <div class="bars" aria-hidden="true"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:56%"></i><i style="--h:92%"></i><i style="--h:70%"></i></div>
-        <div class="rowx"><span>Etiopía Yirgacheffe</span><b>$289</b><em>Editar</em></div>
-        <div class="rowx"><span>Chiapas Altura</span><b>$219</b><em>Editar</em></div>
-        <p class="tiny-in">Ilustración del panel con cifras de ejemplo</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="proceso" class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Así trabajamos, paso a paso</h2>
-      <p>Sabes en todo momento qué sigue y cuándo estará lista tu página.</p>
-    </div>
-    <ol class="steps">
-      <li><span>1</span><h3>Plática inicial</h3><p>Me cuentas de tu negocio, tus clientes y lo que quieres lograr. Te envío una cotización cerrada.</p></li>
-      <li><span>2</span><h3>Diseño</h3><p>Te muestro cómo se verá tu página en celular y computadora antes de programar.</p></li>
-      <li><span>3</span><h3>Desarrollo</h3><p>Construyo tu sitio y te comparto un enlace para que lo pruebes mientras avanza.</p></li>
-      <li><span>4</span><h3>Publicación</h3><p>Sale a internet con dominio gratis o el tuyo propio, y te enseño a administrarlo.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section id="precios" class="sec pricing">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Precios claros, sin sorpresas</h2>
-      <p>Pago en dos partes: 50% para empezar y 50% al entregar. Los precios son en pesos mexicanos.</p>
-    </div>
-    <div class="plans" id="plans"></div>
-    <p class="maint" id="maint"></p>
-  </div>
-</section>
-
-<section id="preguntas" class="sec">
-  <div class="wrap faq-grid">
-    <div class="sec-head left">
-      <h2>Preguntas frecuentes</h2>
-      <p>¿Tienes otra duda? Escríbeme por WhatsApp y te respondo el mismo día.</p>
-    </div>
-    <div class="faq">
-      <details><summary>¿Necesito saber de computación para administrar mi página?</summary><p>No. Si sabes usar WhatsApp, puedes usar el panel. Además incluyo una capacitación y una guía con capturas de pantalla.</p></details>
-      <details><summary>¿El dominio es realmente gratis?</summary><p>Sí. Tu página puede publicarse sin costo con una dirección como <i>tunegocio.github.io</i>. Si prefieres un dominio propio (<i>tunegocio.com</i>), lo conectamos; ese dominio cuesta alrededor de $250 al año y se paga directo al proveedor.</p></details>
-      <details><summary>¿Puedo cobrar con tarjeta?</summary><p>Sí, en el paquete a la medida integro pagos con tarjeta, OXXO o transferencia mediante servicios como Mercado Pago o Stripe. Ellos cobran una comisión por venta.</p></details>
-      <details><summary>¿Qué pasa si quiero cambios después?</summary><p>Cada paquete incluye rondas de cambios. Después puedes pedir cambios sueltos o contratar el mantenimiento mensual.</p></details>
-      <details><summary>¿La página será mía?</summary><p>Sí. Te entrego el código completo y los accesos. Puedes llevártela a donde quieras.</p></details>
-      <details><summary>¿Cuánto tarda?</summary><p>Una página de presentación queda en una semana. Una tienda en línea, de dos a tres semanas, según cuántos productos tengas listos.</p></details>
-    </div>
-  </div>
-</section>
-
-<section id="contacto" class="sec contact">
-  <div class="wrap contact-grid">
-    <div>
-      <h2>Platiquemos de tu proyecto</h2>
-      <p class="lead-sm">Cuéntame qué necesitas y te respondo con una propuesta. Sin compromiso.</p>
-      <ul class="ways">
-        <li><small>WhatsApp</small><a id="waText" href="https://wa.me/525618338923">56 1833 8923</a></li>
-        <li><small>Correo</small><a id="mailText" href="mailto:hola@tucorreo.com">hola@tucorreo.com</a></li>
-        <li><small>Ubicación</small><span data-site="ciudad">Ciudad de México</span> · trabajo con clientes de todo México</li>
-      </ul>
-    </div>
-    <form class="form" id="leadForm" novalidate>
-      <label>Tu nombre<input id="fNombre" name="nombre" autocomplete="name" required></label>
-      <label>Nombre de tu negocio<input id="fNegocio" name="negocio" autocomplete="organization"></label>
-      <label>¿Qué necesitas?
-        <select id="fTipo" name="tipo"></select>
-      </label>
-      <label>Cuéntame un poco más<textarea id="fMsg" name="mensaje" rows="4" placeholder="Ej.: vendo ropa por Instagram y quiero una tienda con unos 40 productos"></textarea></label>
-      <button class="btn btn-full" type="submit">Enviar por WhatsApp</button>
-      <p class="form-msg" id="formMsg" role="status"></p>
-    </form>
-  </div>
-</section>
+  </article>
 
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-row">
-    <a href="#" class="brand"><span class="mark">C</span><span data-site="marca">Cambray Web</span></a>
-    <p>© <span id="year"></span> <span data-site="marca">Cambray Web</span>. Sitio hecho a mano, como los que hago para mis clientes.</p>
-    <a href="#">Volver arriba ↑</a>
-  </div>
-</footer>
+<section class="cierre">
+  <p class="cierre-t">¿Ya elegiste la tuya?</p>
+  <a class="btn" id="wa" href="https://wa.me/525618338923" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  <p class="cierre-s">Te respondemos el mismo día · <span id="tel">56 1833 8923</span></p>
+</section>
 
-<a class="wa-float" id="waFloat" href="https://wa.me/525618338923" aria-label="Escríbeme por WhatsApp">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.1-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg>
-</a>
+<footer class="pie">Somos uno haciendo lo bueno</footer>
 
-<script src="assets/site.js"></script>
+<script src="assets/inicio.js"></script>
 </body>
 </html>

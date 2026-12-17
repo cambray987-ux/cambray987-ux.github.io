@@ -1,10 +1,12 @@
-# Cambray Web: sitio de presentación y tienda de demostración
+# Dios de la Limpieza: páginas web de ejemplo
 
-Sitio para vender servicios de diseño y desarrollo web. Incluye una tienda en línea de demostración funcionando, con panel del dueño.
+Inicio minimalista con tres páginas de ejemplo. Cada una se puede usar y editar desde su panel de control.
 
-- **Página de venta:** `index.html`
-- **Tienda de demostración (Brasa Café):** `tienda/`
-- **Panel del dueño:** `tienda/#admin` (demo: `demo@brasa.cafe` / `demo1234`)
+| Ejemplo | Página | Panel | Acceso demo |
+|---|---|---|---|
+| I. Página de presentación (Olivo) | `presentacion/` | `presentacion/#admin` | `demo@olivo.mx` / `demo1234` |
+| II. Tienda en línea (Brasa Café) | `tienda/` | `tienda/#admin` | `demo@brasa.cafe` / `demo1234` |
+| III. Sitio con reservas (Bruma) | `reservas/` | `reservas/#admin` | `demo@bruma.spa` / `demo1234` |
 
 ## Cómo cambiar tus datos
 
@@ -13,7 +15,7 @@ Todo lo que cambia está en **`config.js`**:
 - `marca`: tu nombre comercial
 - `whatsapp`: tu número con código de país, solo números (México: `52` + 10 dígitos)
 - `correo` y `ciudad`
-- `paquetes`: nombre, precio, tiempo de entrega y qué incluye cada paquete
+- `paquetes`: nombre, precio, tiempo de entrega, ejemplo y qué incluye cada uno (en el mismo orden que los ejemplos del inicio)
 
 Los productos iniciales de la tienda están en `tienda/datos.js`.
 
@@ -26,16 +28,14 @@ Los productos iniciales de la tienda están en `tienda/datos.js`.
 ## Estructura
 
 ```
-index.html        Página de venta
-config.js         Tus datos y precios
-assets/site.css   Estilos de la página de venta
-assets/site.js    Paquetes, formulario a WhatsApp, menú móvil
-favicon.svg
-tienda/
-  index.html      Tienda + panel del dueño
-  tienda.css
-  tienda.js       Catálogo, carrito, pedido, panel
-  datos.js        Productos iniciales
+index.html            Inicio: los 3 ejemplos con precio y botones
+config.js             Tus datos y precios
+assets/ddl.css        Estilo del inicio (mismo sistema que Formulador)
+assets/inicio.js      Precios, tema claro/oscuro y vistas previas
+assets/kit.css/.js    Barra de demo, acceso y panel compartidos
+presentacion/         Ejemplo I: Olivo, estudio de yoga
+tienda/               Ejemplo II: Brasa Café
+reservas/             Ejemplo III: Bruma, spa con reservas
 ```
 
 ## Notas técnicas

@@ -6,8 +6,8 @@
   nombre, contacto y precios de tus paquetes.
 */
 window.SITE = {
-  marca: "Cambray Web",
-  eslogan: "Páginas web y tiendas en línea que venden",
+  marca: "Dios de la Limpieza",
+  eslogan: "Páginas web que trabajan por ti",
 
   // WhatsApp con código de país, solo números. Ej.: México = 52 + 10 dígitos
   whatsapp: "525618338923",
@@ -19,6 +19,9 @@ window.SITE = {
   paquetes: [
     {
       nombre: "Página de presentación",
+      demo: "presentacion/",
+      ejemplo: "Olivo · estudio de yoga",
+      resumen: "Una página elegante para que te encuentren, conozcan tus servicios y te escriban.",
       precio: 3500,
       desde: true,
       entrega: "5 a 7 días",
@@ -34,6 +37,9 @@ window.SITE = {
     },
     {
       nombre: "Tienda en línea",
+      demo: "tienda/",
+      ejemplo: "Brasa Café · café de especialidad",
+      resumen: "Catálogo, carrito y pedidos por WhatsApp. Tú cambias productos y precios.",
       precio: 8900,
       desde: true,
       destacado: true,
@@ -50,6 +56,9 @@ window.SITE = {
     },
     {
       nombre: "Sitio a la medida",
+      demo: "reservas/",
+      ejemplo: "Bruma · spa con reservas en línea",
+      resumen: "Funciones especiales, como reservas con agenda, horarios y avisos automáticos.",
       precio: 14900,
       desde: true,
       entrega: "4 a 6 semanas",
@@ -57,7 +66,7 @@ window.SITE = {
       incluye: [
         "Varias páginas y blog",
         "Pagos en línea (tarjeta y OXXO)",
-        "Reservas, cotizador o área de clientes",
+        "Reservas en línea con agenda",
         "Conexión con dominio propio",
         "Optimización para Google",
         "Soporte por 30 días"
