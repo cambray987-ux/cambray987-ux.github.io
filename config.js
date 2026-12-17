@@ -6,7 +6,7 @@
   nombre, contacto y precios de tus paquetes.
 */
 window.SITE = {
-  marca: "Dios de la Limpieza",
+  marca: "Somos uno",
   eslogan: "Páginas web que trabajan por ti",
 
   // WhatsApp con código de país, solo números. Ej.: México = 52 + 10 dígitos

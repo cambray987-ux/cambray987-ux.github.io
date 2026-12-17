@@ -14,6 +14,8 @@
     if (ul) { ul.textContent = ""; (p.incluye || []).forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); }); }
   });
 
+  const an = document.getElementById("anio"); if (an) an.textContent = new Date().getFullYear();
+
   /* WhatsApp */
   if (S.whatsapp) {
     const tel = S.whatsapp.replace(/^52(1)?/, "");

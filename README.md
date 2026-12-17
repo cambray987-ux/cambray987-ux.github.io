@@ -1,4 +1,4 @@
-# Dios de la Limpieza: páginas web de ejemplo
+# Somos uno · Haciendo lo bueno: páginas web de ejemplo
 
 Inicio minimalista con tres páginas de ejemplo. Cada una se puede usar y editar desde su panel de control.
 
