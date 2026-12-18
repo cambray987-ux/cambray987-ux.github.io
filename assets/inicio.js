@@ -30,12 +30,6 @@
     try { localStorage.setItem("ddl-theme", t); } catch (e) {}
   });
 
-  /* Escala de las vistas previas */
-  $$(".vista iframe").forEach((f) => {
-    const fit = () => { const box = f.parentElement, s = box.clientWidth / 1280; f.style.transform = `scale(${s})`; f.style.height = box.clientHeight / s + "px"; };
-    new ResizeObserver(fit).observe(f.parentElement); fit();
-  });
-
   /* Aparición suave */
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const els = $$(".ej, .cierre");

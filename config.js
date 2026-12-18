@@ -57,8 +57,8 @@ window.SITE = {
     {
       nombre: "Sitio a la medida",
       demo: "reservas/",
-      ejemplo: "Bruma · spa con reservas en línea",
-      resumen: "Funciones especiales, como reservas con agenda, horarios y avisos automáticos.",
+      ejemplo: "Bruma · spa con agenda en línea",
+      resumen: "Tus clientes eligen servicio, día y hora. Tú manejas la agenda desde el panel.",
       precio: 14900,
       desde: true,
       entrega: "4 a 6 semanas",
