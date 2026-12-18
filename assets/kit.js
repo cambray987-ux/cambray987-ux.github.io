@@ -44,7 +44,7 @@ window.Kit = (function () {
   const applyLook = (color, font) => {
     const r = document.documentElement.style;
     r.setProperty("--c", color);
-    const f = FONTS[font] || FONTS.elegante;
+    const f = FONTS[font] || FONTS.moderna;
     r.setProperty("--f-tit", f.css); r.setProperty("--w-tit", f.w);
   };
 

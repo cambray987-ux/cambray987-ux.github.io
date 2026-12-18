@@ -1,4 +1,4 @@
-/* Página de inicio: precios desde config.js, tema y vistas previas */
+/* Página de inicio: precios desde config.js y tema claro/oscuro */
 (function () {
   const S = window.SITE || {};
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -8,11 +8,10 @@
   (S.paquetes || []).forEach((p, i) => {
     const art = document.querySelector(`.ej[data-i="${i}"]`); if (!art) return;
     const set = (k, v) => { const el = art.querySelector(`[data-k="${k}"]`); if (el && v != null) el.textContent = v; };
-    set("nombre", p.nombre); set("ejemplo", p.ejemplo); set("resumen", p.resumen); set("entrega", p.entrega);
-    set("precio", money(p.precio));
-    const ul = art.querySelector('[data-k="incluye"]');
-    if (ul) { ul.textContent = ""; (p.incluye || []).forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); }); }
+    set("nombre", p.nombre); set("ejemplo", p.ejemplo);
+    if (p.mensual) set("precio", money(p.mensual));
   });
+  if (S.meses) document.getElementById("meses").textContent = S.meses;
 
   const an = document.getElementById("anio"); if (an) an.textContent = new Date().getFullYear();
 

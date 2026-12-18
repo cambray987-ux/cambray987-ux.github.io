@@ -113,3 +113,5 @@ textarea.k-in{min-height:96px;resize:vertical}
 }
 [data-pane]>.k-card+.k-card{margin-top:14px}
 [data-pane]>.k-card+p{margin-top:14px}
+
+@media(max-width:560px){.k-bar{flex-wrap:nowrap;padding:8px 12px}.k-bar>span{display:none}}

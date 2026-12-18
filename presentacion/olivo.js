@@ -17,7 +17,7 @@
     sobre: "Abrimos Olivo para que tengas un lugar donde bajar el ritmo. Nuestros grupos son de máximo doce personas, así cada clase se adapta a ti.\n\nPracticamos yoga con respeto por tu cuerpo, sin prisas y sin competir.",
     direccion: "Av. Álvaro Obregón 120, Roma Norte, CDMX",
     whatsapp: "", instagram: "@olivo.yoga",
-    color: "#50613a", fuente: "elegante", portada: "",
+    color: "#50613a", fuente: "moderna", portada: "",
     clases: [
       { n: "Hatha suave", d: "Posturas lentas y respiración consciente. Ideal para empezar.", p: 180, m: 60 },
       { n: "Vinyasa", d: "Secuencias fluidas que unen movimiento y respiración.", p: 200, m: 60 },
@@ -154,7 +154,7 @@
   function paneDiseno() {
     const cur = safeColor(D.color, DEF.color);
     $("#swatches").innerHTML = COLORS.map((c) => `<button type="button" class="k-sw" style="background:${c}" data-c="${c}" aria-label="Color ${c}" aria-pressed="${c === cur}"></button>`).join("") + `<label class="k-sm k-mut" style="display:flex;align-items:center;gap:8px">Otro<input type="color" class="k-color" id="colorIn" value="${cur}"></label>`;
-    $("#fonts").innerHTML = Object.entries(FONTS).map(([k, f]) => `<button type="button" class="k-font" data-font="${k}" aria-pressed="${k === (D.fuente || "elegante")}"><span style="font-family:${f.css};font-weight:${f.w}">${esc(D.nombre)}</span><small>${f.n}</small></button>`).join("");
+    $("#fonts").innerHTML = Object.entries(FONTS).map(([k, f]) => `<button type="button" class="k-font" data-font="${k}" aria-pressed="${k === (D.fuente || "moderna")}"><span style="font-family:${f.css};font-weight:${f.w}">${esc(D.nombre)}</span><small>${f.n}</small></button>`).join("");
     const img = safeImg(D.portada), p = $("#coverPrev");
     p.style.backgroundImage = img ? `url("${img}")` : "none"; p.textContent = img ? "" : "Ilustración";
   }

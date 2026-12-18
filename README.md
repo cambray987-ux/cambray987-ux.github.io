@@ -15,7 +15,8 @@ Todo lo que cambia está en **`config.js`**:
 - `marca`: tu nombre comercial
 - `whatsapp`: tu número con código de país, solo números (México: `52` + 10 dígitos)
 - `correo` y `ciudad`
-- `paquetes`: nombre, precio, tiempo de entrega, ejemplo y qué incluye cada uno (en el mismo orden que los ejemplos del inicio)
+- `paquetes`: nombre, frase corta y precio mensual de cada plan (en el mismo orden que el inicio)
+- `meses`: duración del plan (12 = plan anual)
 
 Los productos iniciales de la tienda están en `tienda/datos.js`.
 

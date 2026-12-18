@@ -68,8 +68,8 @@
       <path d="M34 18h132" stroke="#000" stroke-opacity=".25" stroke-width="3"/>
       <rect x="44" y="86" width="112" height="116" rx="10" fill="#faf6ef"/>
       <path d="M100 100c12 12 12 34 0 46-12-12-12-34 0-46z" fill="${c}"/><path d="M100 104c-3 12 3 26 0 38" stroke="#faf6ef" stroke-width="2.5" fill="none"/>
-      <text x="100" y="168" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="15" fill="#1d1410">${l1}</text>
-      ${l2 ? `<text x="100" y="186" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800" font-size="15" fill="#1d1410">${l2}</text>` : ""}
+      <text x="100" y="168" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="15" fill="#1d1410">${l1}</text>
+      ${l2 ? `<text x="100" y="186" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="15" fill="#1d1410">${l2}</text>` : ""}
       <text x="100" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="11" letter-spacing="2" fill="#faf6ef">BRASA</text>
       <path d="M30 40 L18 246" stroke="#000" stroke-opacity=".12" stroke-width="10"/>
     </svg>`;

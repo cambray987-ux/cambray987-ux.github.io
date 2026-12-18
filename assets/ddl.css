@@ -50,32 +50,26 @@ a{color:inherit}
 .filete{width:56px;height:1px;background:var(--brand);margin-top:8px}
 
 /* Ejemplos: cada página como un ícono de celular */
-.ejemplos{max-width:720px;margin:0 auto;padding:24px 22px 20px;display:grid;gap:18px}
-.ej{display:grid;grid-template-columns:80px minmax(0,1fr);gap:20px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:24px}
-.icono{display:block;width:80px;height:80px;border-radius:20px;box-shadow:0 6px 16px -6px rgba(0,0,0,.35);transition:transform .2s ease}
+.ejemplos{max-width:620px;margin:0 auto;padding:20px 20px 10px;display:grid;gap:14px}
+.ej{display:grid;grid-template-columns:60px minmax(0,1fr) auto;grid-template-areas:"ic txt pr" "ac ac ac";gap:14px 16px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:18px}
+.icono{grid-area:ic;display:block;width:60px;height:60px;border-radius:15px;box-shadow:0 5px 12px -5px rgba(0,0,0,.35);transition:transform .2s ease}
 .icono:hover{transform:scale(1.06)}
 .icono svg{display:block;width:100%;height:100%}
-.num{font:600 12px var(--font-ui);color:var(--brand);letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
-.info h2{font:600 22px/1.25 var(--font-ui);margin:0;letter-spacing:0}
-.ejemplo{font:400 15px/1.4 var(--font-ui);color:var(--text-muted);margin:2px 0 10px}
-.resumen{color:var(--text-soft);margin:0 0 14px;font-size:16px;line-height:1.55}
-.precio{margin:0 0 18px;font:700 24px/1.2 var(--font-ui);color:var(--text)}
-.precio small{font:500 14px var(--font-ui);color:var(--text-muted);margin-right:2px}
-.precio em{font:400 14px var(--font-ui);font-style:normal;color:var(--text-muted)}
-.acciones{display:flex;flex-wrap:wrap;gap:10px}
-.incluye{margin-top:16px;border-top:1px solid var(--border);padding-top:10px}
-.incluye summary{cursor:pointer;list-style:none;font:600 14px var(--font-ui);color:var(--text-soft);min-height:40px;display:flex;align-items:center;gap:8px}
-.incluye summary::-webkit-details-marker{display:none}
-.incluye summary::after{content:"+";font-size:18px;color:var(--brand);transition:transform .2s}
-.incluye[open] summary::after{transform:rotate(45deg)}
-.incluye ul{margin:6px 0 4px;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;color:var(--text-soft)}
-.incluye li::before{content:"✓";color:var(--brand);font-weight:700;margin-right:10px}
+.txt{grid-area:txt}
+.info,.txt h2{margin:0}
+.txt h2{font:600 18px/1.25 var(--font-ui)}
+.ejemplo{font:400 14px/1.35 var(--font-ui);color:var(--text-muted);margin:2px 0 0}
+.precio{grid-area:pr;margin:0;text-align:right;white-space:nowrap;line-height:1}
+.precio b{font:700 22px var(--font-ui);color:var(--text)}
+.precio small{font:500 13px var(--font-ui);color:var(--text-muted);margin-left:2px}
+.acciones{grid-area:ac;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acciones .btn{min-height:44px;padding:0 14px;font-size:14px}
+.plan{text-align:center;color:var(--text-muted);font-size:14px;margin:6px 0 0}
 @media(max-width:560px){
-  .ej{grid-template-columns:64px minmax(0,1fr);gap:16px;padding:20px 18px}
-  .icono{width:64px;height:64px;border-radius:16px}
-  .acciones .btn{flex:1 1 100%}
-  .precio em{display:block;margin-top:2px}
-  .precio em i{display:none}
+  .ej{grid-template-columns:56px minmax(0,1fr);grid-template-areas:"ic txt" "ic pr" "ac ac";gap:4px 14px;padding:16px}
+  .icono{width:56px;height:56px;border-radius:14px;align-self:start}
+  .precio{text-align:left;margin-top:4px}
+  .acciones{margin-top:10px}
 }
 
 /* Cierre */

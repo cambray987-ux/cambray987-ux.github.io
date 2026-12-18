@@ -25,7 +25,7 @@
     eslogan: "Una pausa para ti, a dos clics.",
     intro: "Masajes, faciales y rituales de descanso en el corazón de la ciudad. Reserva en línea, elige tu horario y solo llega a relajarte.",
     direccion: "Calle Durango 205, Roma Norte, CDMX",
-    whatsapp: "", color: "#3d5a6c", fuente: "elegante", portada: "",
+    whatsapp: "", color: "#3d5a6c", fuente: "moderna", portada: "",
     servicios: [
       { id: "s1", n: "Masaje relajante", d: "Aceites tibios y presión suave para soltar el estrés.", p: 850, m: 60 },
       { id: "s2", n: "Masaje de tejido profundo", d: "Para espalda y cuello con tensión acumulada.", p: 990, m: 60 },
@@ -87,7 +87,7 @@
     if (img) { hi.innerHTML = ""; hi.style.backgroundImage = `url("${img}")`; } else { hi.style.backgroundImage = "none"; hi.innerHTML = art(col); }
     const n = waNum(D.whatsapp);
     $$("[data-wa]").forEach((a) => (a.href = "https://wa.me/" + n + "?text=" + encodeURIComponent(`Hola ${D.nombre}, tengo una pregunta.`)));
-    $("#svcs").innerHTML = D.servicios.map((s) => `<article class="svc"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="meta"><span class="pr">${esc(money(s.p))}</span><span class="du">${esc(s.m)} min</span></div><button class="btn btn-o" type="button" data-book="${esc(s.id)}">Reservar</button></article>`).join("");
+    $("#svcs").innerHTML = D.servicios.map((s) => `<article class="svc"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="meta"><span><span class="pr">${esc(money(s.p))}</span> <span class="du">· ${esc(s.m)} min</span></span><button class="btn btn-o" type="button" data-book="${esc(s.id)}">Reservar</button></div></article>`).join("");
     const today = dow(new Date());
     $("#horario tbody").innerHTML = DIAS.map((d, i) => { const h = D.horario[i]; return `<tr class="${i === today ? "hoy" : ""}"><td>${d}${i === today ? " · hoy" : ""}</td><td>${h.a ? esc(h.i) + " – " + esc(h.f) : "Cerrado"}</td></tr>`; }).join("");
     // disponibilidad de hoy
@@ -233,7 +233,7 @@
   function paneDiseno() {
     const cur = safeColor(D.color, DEF.color);
     $("#swatches").innerHTML = COLORS.map((c) => `<button type="button" class="k-sw" style="background:${c}" data-c="${c}" aria-label="Color ${c}" aria-pressed="${c === cur}"></button>`).join("") + `<label class="k-sm k-mut" style="display:flex;align-items:center;gap:8px">Otro<input type="color" class="k-color" id="colorIn" value="${cur}"></label>`;
-    $("#fonts").innerHTML = Object.entries(FONTS).map(([k, f]) => `<button type="button" class="k-font" data-font="${k}" aria-pressed="${k === (D.fuente || "elegante")}"><span style="font-family:${f.css};font-weight:${f.w}">${esc(D.nombre)}</span><small>${f.n}</small></button>`).join("");
+    $("#fonts").innerHTML = Object.entries(FONTS).map(([k, f]) => `<button type="button" class="k-font" data-font="${k}" aria-pressed="${k === (D.fuente || "moderna")}"><span style="font-family:${f.css};font-weight:${f.w}">${esc(D.nombre)}</span><small>${f.n}</small></button>`).join("");
     const img = safeImg(D.portada), p = $("#coverPrev"); p.style.backgroundImage = img ? `url("${img}")` : "none"; p.textContent = img ? "" : "Ilustración";
   }
   const setLook = (k, v) => { D[k] = v; if (save(K.data, D)) { renderSite(); paneDiseno(); toast("Diseño actualizado"); } };
