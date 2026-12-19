@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Somos uno · Haciendo lo bueno</title>
-<meta name="description" content="Tres ejemplos de páginas web que puedes probar como si fueran tuyas: página de presentación, tienda en línea y sitio con reservas. Cada una con su panel de control.">
+<meta name="description" content="Explora páginas web de presentación, tiendas en línea y sitios con reservas. Mira cada página y consulta sus opciones de pago.">
 <meta property="og:title" content="Somos uno · Haciendo lo bueno">
-<meta property="og:description" content="Prueba tres páginas web reales con su panel de control y elige la tuya.">
+<meta property="og:description" content="Explora páginas web, mira cada proyecto y consulta sus opciones de pago.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
 (function () {
@@ -19,57 +19,78 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/ddl.css?v=12172221">
+<link rel="stylesheet" href="assets/ddl.css?v=20261219">
 <script src="config.js?v=12172221"></script>
 </head>
 <body>
 
-<button class="tema" type="button" id="tema" aria-label="Cambiar entre tema claro y oscuro">
-  <svg class="i-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-  <svg class="i-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-</button>
-
-<header class="portada">
-  <h1 class="logo" aria-label="Somos uno. Haciendo lo bueno">
-    <svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <text x="500" y="165" text-anchor="middle" font-family="Cinzel, 'Times New Roman', serif" font-weight="600" font-size="148" textLength="880" lengthAdjust="spacing" class="t-2">Somos uno</text>
-      <text x="500" y="265" text-anchor="middle" font-family="Cinzel, 'Times New Roman', serif" font-weight="600" font-size="62" textLength="760" lengthAdjust="spacing" class="t-1">Haciendo lo bueno</text>
-    </svg>
-  </h1>
-  <p class="lema">Elige tu página y pruébala como si fuera tuya.</p>
-  <span class="filete" aria-hidden="true"></span>
+<header class="barra">
+  <a class="marca" href="./" aria-label="Somos uno, inicio">
+    <span class="marca-icono" aria-hidden="true">1</span>
+    <span>Somos uno<small>Haciendo lo bueno</small></span>
+  </a>
+  <label class="busqueda">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+    <input id="buscar" type="search" placeholder="Buscar páginas" aria-label="Buscar páginas">
+  </label>
+  <button class="tema" type="button" id="tema" aria-label="Cambiar entre tema claro y oscuro">
+    <svg class="i-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="i-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  </button>
 </header>
 
-<main class="ejemplos" id="ejemplos">
-  <article class="ej" data-i="0">
-    <a class="icono" href="presentacion/" aria-label="Abrir página de presentación"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#50613a"/><path d="M30 74C40 56 52 38 68 22" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><g fill="#fff"><ellipse cx="0" cy="0" rx="5" ry="11" transform="translate(57 32) rotate(-80)"/><ellipse cx="0" cy="0" rx="5" ry="11" transform="translate(56 24) rotate(10)"/><ellipse cx="0" cy="0" rx="5" ry="11" transform="translate(46 47) rotate(-75)"/><ellipse cx="0" cy="0" rx="5" ry="11" transform="translate(43 39) rotate(15)"/><ellipse cx="0" cy="0" rx="5" ry="11" transform="translate(36 61) rotate(-70)"/><ellipse cx="0" cy="0" rx="5" ry="11" transform="translate(32 53) rotate(20)"/></g></svg></a>
-    <div class="txt"><h2 data-k="nombre">Página de presentación</h2><p class="ejemplo" data-k="ejemplo">Para darte a conocer</p></div>
-    <p class="precio"><b data-k="precio">$590</b><small>/mes</small></p>
-    <div class="acciones"><a class="btn" href="presentacion/">Ver página</a><a class="btn btn-linea" href="presentacion/#admin">Panel</a></div>
-  </article>
-  <article class="ej" data-i="1">
-    <a class="icono" href="tienda/" aria-label="Abrir tienda en línea"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#1d1410"/><ellipse cx="48" cy="48" rx="19" ry="27" fill="#f2b134" transform="rotate(25 48 48)"/><path d="M42 24c-6 16 12 32 6 48" stroke="#1d1410" stroke-width="4" fill="none" stroke-linecap="round" transform="rotate(25 48 48)"/></svg></a>
-    <div class="txt"><h2 data-k="nombre">Tienda en línea</h2><p class="ejemplo" data-k="ejemplo">Para vender por internet</p></div>
-    <p class="precio"><b data-k="precio">$1,190</b><small>/mes</small></p>
-    <div class="acciones"><a class="btn" href="tienda/">Ver página</a><a class="btn btn-linea" href="tienda/#admin">Panel</a></div>
-  </article>
-  <article class="ej" data-i="2">
-    <a class="icono" href="reservas/" aria-label="Abrir sitio con reservas"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#3d5a6c"/><rect x="24" y="28" width="48" height="44" rx="8" fill="none" stroke="#fff" stroke-width="4"/><path d="M24 42h48M36 22v12M60 22v12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="58" cy="57" r="5" fill="#fff"/></svg></a>
-    <div class="txt"><h2 data-k="nombre">Sitio con reservas</h2><p class="ejemplo" data-k="ejemplo">Para agendar citas en línea</p></div>
-    <p class="precio"><b data-k="precio">$1,790</b><small>/mes</small></p>
-    <div class="acciones"><a class="btn" href="reservas/">Ver página</a><a class="btn btn-linea" href="reservas/#admin">Panel</a></div>
-  </article>
-  <p class="plan">Plan anual · <span id="meses">12</span> pagos mensuales</p>
+<main class="catalogo">
+  <section class="bienvenida" aria-labelledby="titulo">
+    <p class="sobrelinea">PÁGINAS HECHAS PARA CRECER</p>
+    <h1 id="titulo">Encuentra la página<br>ideal para tu proyecto.</h1>
+    <p>Explora nuestros sitios y descubre cuál va mejor con lo que necesitas.</p>
+  </section>
+
+  <nav class="filtros" aria-label="Filtrar páginas">
+    <button class="filtro activo" type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+    <button class="filtro" type="button" data-filtro="presentacion" aria-pressed="false">Presentación</button>
+    <button class="filtro" type="button" data-filtro="tienda" aria-pressed="false">Tiendas</button>
+    <button class="filtro" type="button" data-filtro="reservas" aria-pressed="false">Reservas</button>
+  </nav>
+
+  <section class="ejemplos" id="ejemplos" aria-label="Páginas disponibles">
+    <article class="ej" data-i="0" data-categoria="presentacion">
+      <a class="icono" href="presentacion/" aria-label="Ver página de presentación"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#50613a"/><path d="M30 74C40 56 52 38 68 22" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><g fill="#fff"><ellipse cx="0" cy="0" rx="5" ry="11" transform="translate(57 32) rotate(-80)"/><ellipse cx="0" cy="0" rx="5" ry="11" transform="translate(56 24) rotate(10)"/><ellipse cx="0" cy="0" rx="5" ry="11" transform="translate(46 47) rotate(-75)"/><ellipse cx="0" cy="0" rx="5" ry="11" transform="translate(43 39) rotate(15)"/><ellipse cx="0" cy="0" rx="5" ry="11" transform="translate(36 61) rotate(-70)"/><ellipse cx="0" cy="0" rx="5" ry="11" transform="translate(32 53) rotate(20)"/></g></svg></a>
+      <div class="txt"><p class="categoria">PRESENTACIÓN</p><h2 data-k="nombre">Página de presentación</h2><p class="ejemplo" data-k="ejemplo">Para darte a conocer</p></div>
+      <div class="ficha-pie"><p class="precio"><b data-k="precio">$590</b><small>/mes</small></p><div class="acciones"><a class="btn" href="presentacion/">Ver página</a><button class="btn btn-linea ver-pagos" type="button" data-pagos="0">Ver pagos</button></div></div>
+    </article>
+    <article class="ej" data-i="1" data-categoria="tienda">
+      <a class="icono" href="tienda/" aria-label="Ver tienda en línea"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#1d1410"/><ellipse cx="48" cy="48" rx="19" ry="27" fill="#f2b134" transform="rotate(25 48 48)"/><path d="M42 24c-6 16 12 32 6 48" stroke="#1d1410" stroke-width="4" fill="none" stroke-linecap="round" transform="rotate(25 48 48)"/></svg></a>
+      <div class="txt"><p class="categoria">VENTA EN LÍNEA</p><h2 data-k="nombre">Tienda en línea</h2><p class="ejemplo" data-k="ejemplo">Para vender por internet</p></div>
+      <div class="ficha-pie"><p class="precio"><b data-k="precio">$1,190</b><small>/mes</small></p><div class="acciones"><a class="btn" href="tienda/">Ver página</a><button class="btn btn-linea ver-pagos" type="button" data-pagos="1">Ver pagos</button></div></div>
+    </article>
+    <article class="ej" data-i="2" data-categoria="reservas">
+      <a class="icono" href="reservas/" aria-label="Ver sitio con reservas"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#3d5a6c"/><rect x="24" y="28" width="48" height="44" rx="8" fill="none" stroke="#fff" stroke-width="4"/><path d="M24 42h48M36 22v12M60 22v12" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="58" cy="57" r="5" fill="#fff"/></svg></a>
+      <div class="txt"><p class="categoria">CITAS Y SERVICIOS</p><h2 data-k="nombre">Sitio con reservas</h2><p class="ejemplo" data-k="ejemplo">Para agendar citas en línea</p></div>
+      <div class="ficha-pie"><p class="precio"><b data-k="precio">$1,790</b><small>/mes</small></p><div class="acciones"><a class="btn" href="reservas/">Ver página</a><button class="btn btn-linea ver-pagos" type="button" data-pagos="2">Ver pagos</button></div></div>
+    </article>
+    <p class="sin-resultados" id="sin-resultados" hidden>No encontramos páginas con esa búsqueda.</p>
+  </section>
+  <p class="plan">Planes anuales · <span id="meses">12</span> pagos mensuales</p>
 </main>
 
-<section class="cierre">
-  <p class="cierre-t">¿Ya elegiste la tuya?</p>
-  <a class="btn" id="wa" href="https://wa.me/525618338923" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
-  <p class="cierre-s">Te respondemos el mismo día · <span id="tel">56 1833 8923</span></p>
-</section>
+<dialog class="dialogo-pagos" id="dialogo-pagos" aria-labelledby="pagos-titulo">
+  <form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form>
+  <p class="sobrelinea">INFORMACIÓN DEL PLAN</p>
+  <h2 id="pagos-titulo">Opciones de pago</h2>
+  <p class="pago-nombre" id="pago-nombre"></p>
+  <div class="resumen-pago"><span id="pago-cuotas"></span><strong id="pago-total"></strong></div>
+  <h3>Condiciones del proyecto</h3>
+  <ul>
+    <li>El plan se cubre en pagos mensuales durante el plazo acordado.</li>
+    <li>Se otorga el perfil de control de la página al cliente.</li>
+    <li>Los archivos del código fuente se entregan al completar el pago total de la página.</li>
+  </ul>
+  <p class="nota-pagos">Los detalles finales se establecen en el contrato del proyecto.</p>
+</dialog>
 
-<footer class="pie">© <span id="anio">2026</span> Somos uno · Páginas web</footer>
+<footer class="pie">©2026 Somos uno haciendo lo bueno</footer>
 
-<script src="assets/inicio.js?v=12172221"></script>
+<script src="assets/inicio.js?v=20261219"></script>
 </body>
 </html>

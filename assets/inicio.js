@@ -3,6 +3,7 @@
   const S = window.SITE || {};
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const money = (n) => new Intl.NumberFormat("es-MX", { style: "currency", currency: S.moneda || "MXN", maximumFractionDigits: 0 }).format(n);
+  const meses = S.meses || 12;
 
   /* Datos de cada ejemplo */
   (S.paquetes || []).forEach((p, i) => {
@@ -11,16 +12,45 @@
     set("nombre", p.nombre); set("ejemplo", p.ejemplo);
     if (p.mensual) set("precio", money(p.mensual));
   });
-  if (S.meses) document.getElementById("meses").textContent = S.meses;
+  document.getElementById("meses").textContent = meses;
 
-  const an = document.getElementById("anio"); if (an) an.textContent = new Date().getFullYear();
+  /* Búsqueda y filtros del catálogo */
+  const tarjetas = $$(".ej");
+  let categoriaActiva = "todas";
+  const buscar = document.getElementById("buscar");
+  const sinResultados = document.getElementById("sin-resultados");
+  const filtrar = () => {
+    const termino = buscar.value.trim().toLocaleLowerCase("es");
+    let visibles = 0;
+    tarjetas.forEach((tarjeta) => {
+      const coincideCategoria = categoriaActiva === "todas" || tarjeta.dataset.categoria === categoriaActiva;
+      const coincideTexto = tarjeta.textContent.toLocaleLowerCase("es").includes(termino);
+      tarjeta.hidden = !(coincideCategoria && coincideTexto);
+      if (!tarjeta.hidden) visibles++;
+    });
+    sinResultados.hidden = visibles > 0;
+  };
+  buscar.addEventListener("input", filtrar);
+  $$(".filtro").forEach((boton) => boton.addEventListener("click", () => {
+    categoriaActiva = boton.dataset.filtro;
+    $$(".filtro").forEach((otro) => {
+      const activo = otro === boton;
+      otro.classList.toggle("activo", activo);
+      otro.setAttribute("aria-pressed", String(activo));
+    });
+    filtrar();
+  }));
 
-  /* WhatsApp */
-  if (S.whatsapp) {
-    const tel = S.whatsapp.replace(/^52(1)?/, "");
-    document.getElementById("wa").href = "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent("Hola, vi sus páginas de ejemplo y me interesa una.");
-    if (tel.length === 10) document.getElementById("tel").textContent = `${tel.slice(0, 2)} ${tel.slice(2, 6)} ${tel.slice(6)}`;
-  }
+  /* Resumen del plan y condiciones */
+  const dialogo = document.getElementById("dialogo-pagos");
+  $$(".ver-pagos").forEach((boton) => boton.addEventListener("click", () => {
+    const plan = S.paquetes?.[Number(boton.dataset.pagos)];
+    if (!plan) return;
+    document.getElementById("pago-nombre").textContent = plan.nombre;
+    document.getElementById("pago-cuotas").textContent = `${meses} pagos mensuales de ${money(plan.mensual)}`;
+    document.getElementById("pago-total").textContent = `Total: ${money(plan.mensual * meses)}`;
+    dialogo.showModal();
+  }));
 
   /* Tema claro / oscuro (misma llave que Formulador) */
   document.getElementById("tema").addEventListener("click", () => {
@@ -29,11 +59,4 @@
     try { localStorage.setItem("ddl-theme", t); } catch (e) {}
   });
 
-  /* Aparición suave */
-  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const els = $$(".ej, .cierre");
-    els.forEach((el) => el.classList.add("rev"));
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
-    els.forEach((el) => io.observe(el));
-  }
 })();

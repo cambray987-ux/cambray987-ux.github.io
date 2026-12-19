@@ -1,6 +1,6 @@
 # Somos uno · Haciendo lo bueno: páginas web de ejemplo
 
-Inicio minimalista con tres páginas de ejemplo. Cada una se puede usar y editar desde su panel de control.
+Inicio tipo catálogo con búsqueda, filtros y tres páginas de ejemplo. Cada tarjeta permite abrir la página o consultar el plan de pagos y sus condiciones.
 
 | Ejemplo | Página | Panel | Acceso demo |
 |---|---|---|---|
@@ -29,10 +29,10 @@ Los productos iniciales de la tienda están en `tienda/datos.js`.
 ## Estructura
 
 ```
-index.html            Inicio: los 3 ejemplos con precio y botones
+index.html            Inicio: catálogo filtrable con enlaces y detalles de pago
 config.js             Tus datos y precios
 assets/ddl.css        Estilo del inicio (mismo sistema que Formulador)
-assets/inicio.js      Precios, tema claro/oscuro y vistas previas
+assets/inicio.js      Búsqueda, filtros, precios, tema y detalles de pago
 assets/kit.css/.js    Barra de demo, acceso y panel compartidos
 presentacion/         Ejemplo I: Olivo, estudio de yoga
 tienda/               Ejemplo II: Brasa Café
