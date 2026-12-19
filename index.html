@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Somos uno · Haciendo lo bueno</title>
-<meta name="description" content="Explora páginas web de presentación, tiendas en línea y sitios con reservas. Mira cada página y consulta sus opciones de pago.">
+<meta name="description" content="Explora páginas web de presentación, tiendas en línea y sitios con reservas. Prueba también nuestras plantillas interactivas.">
 <meta property="og:title" content="Somos uno · Haciendo lo bueno">
-<meta property="og:description" content="Explora páginas web, mira cada proyecto y consulta sus opciones de pago.">
+<meta property="og:description" content="Explora páginas de muestra y personaliza plantillas web interactivas.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>
 (function () {
@@ -17,9 +17,8 @@
   } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/ddl.css?v=20261220">
+<link rel="stylesheet" href="styles.css">
 <script src="config.js?v=12172221"></script>
 </head>
 <body>
@@ -72,6 +71,18 @@
     <p class="sin-resultados" id="sin-resultados" hidden>No encontramos páginas con esa búsqueda.</p>
   </section>
   <p class="plan">Planes anuales · <span id="meses">12</span> pagos mensuales</p>
+
+  <section class="showcase" id="plantillas" aria-labelledby="showcase-title">
+    <header class="showcase-heading">
+      <div>
+        <p class="showcase-eyebrow">SHOWCASE DE PLANTILLAS</p>
+        <h2 id="showcase-title">Plantillas web que puedo crear</h2>
+        <p class="showcase-subtitle">Explora ideas para tu próximo proyecto y personaliza una vista previa.</p>
+      </div>
+      <p class="showcase-note">Demo interactiva: edita una plantilla y activa integraciones simuladas</p>
+    </header>
+    <div class="template-grid" id="template-grid" aria-label="Plantillas disponibles"></div>
+  </section>
 </main>
 
 <dialog class="dialogo-pagos" id="dialogo-pagos" aria-labelledby="pagos-titulo">
@@ -89,8 +100,65 @@
   <p class="nota-pagos">Los detalles finales se establecen en el contrato del proyecto.</p>
 </dialog>
 
+<dialog class="template-dialog" id="template-dialog" aria-labelledby="editor-title">
+  <div class="template-dialog-head">
+    <div>
+      <p class="showcase-eyebrow">VISTA PREVIA INTERACTIVA</p>
+      <h2 id="editor-title">Editar plantilla</h2>
+    </div>
+    <button class="template-close" type="button" data-close-editor aria-label="Cerrar editor">×</button>
+  </div>
+  <div class="editor-layout">
+    <section class="preview-column" aria-label="Vista previa de la plantilla">
+      <div class="preview-browser">
+        <div class="preview-browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>vista previa</span></div>
+        <div class="preview-page" id="preview-page">
+          <div class="preview-nav"><span id="preview-brand">TU MARCA</span><span class="preview-nav-mark" aria-hidden="true">☰</span></div>
+          <div class="preview-hero">
+            <p class="preview-kicker" id="preview-kicker"></p>
+            <h3 id="preview-title"></h3>
+            <p id="preview-subtitle"></p>
+            <button type="button" class="preview-cta" id="preview-cta"></button>
+            <div class="preview-image" id="preview-image" hidden><img id="preview-image-el" alt=""></div>
+          </div>
+          <div class="preview-blocks" id="preview-blocks"></div>
+          <div class="preview-integrations" id="preview-integrations" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editor-column" aria-label="Controles para editar la plantilla">
+      <p class="editor-type-label" id="editor-template-name"></p>
+      <div class="editor-fields">
+        <label for="field-title">Título principal</label>
+        <input id="field-title" name="title" type="text" maxlength="90">
+        <label for="field-subtitle">Subtítulo</label>
+        <textarea id="field-subtitle" name="subtitle" rows="3" maxlength="180"></textarea>
+        <label for="field-button">Texto del botón</label>
+        <input id="field-button" name="button" type="text" maxlength="32">
+        <label for="field-color">Color primario</label>
+        <div class="color-field"><input id="field-color" name="color" type="color" aria-label="Selecciona el color primario"><output id="field-color-value" for="field-color"></output></div>
+        <label for="field-image">URL de imagen opcional</label>
+        <input id="field-image" name="image" type="url" inputmode="url" placeholder="https://ejemplo.com/imagen.jpg">
+      </div>
+
+      <fieldset class="integration-list">
+        <legend>Integraciones simuladas</legend>
+        <label><input type="checkbox" value="Pasarela de pago"> Pasarela de pago</label>
+        <label><input type="checkbox" value="Formulario de contacto"> Formulario de contacto</label>
+        <label><input type="checkbox" value="WhatsApp"> WhatsApp</label>
+        <label><input type="checkbox" value="Analítica"> Analítica</label>
+        <label><input type="checkbox" value="Redes sociales"> Redes sociales</label>
+      </fieldset>
+      <p class="editor-status" id="editor-status" role="status" aria-live="polite"></p>
+      <button class="reset-template" id="reset-template" type="button">Restablecer plantilla</button>
+    </section>
+  </div>
+</dialog>
+
 <footer class="pie">©2026 Somos uno haciendo lo bueno</footer>
 
 <script src="assets/inicio.js?v=20261219"></script>
+<script src="app.js"></script>
 </body>
 </html>
